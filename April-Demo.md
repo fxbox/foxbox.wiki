@@ -103,7 +103,7 @@ Otherwise [follow the guide above](#motion-sensor-or-doorwindow-detector).
 
 ### Philips Hue lights
 
-Setting up the Philips Hue system requires **roughly five minutes*. You should have:
+Setting up the Philips Hue system requires **roughly five minutes**. You should have:
 
 - The Philips Hue bridge (small white box with a huge round button on top)
 - Power supply for the Hue bridge
