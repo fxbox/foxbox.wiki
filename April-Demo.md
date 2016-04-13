@@ -13,36 +13,43 @@ At the point this guide was written the HEAD revision was /*(ferjm)TODO: get lat
 
 Install these [dependencies](https://github.com/fxbox/foxbox#build-requirements) and run
 
-`cargo build`
+```ssh
+cargo build
+```
 
 ### Running the box
 Simply running
 
-`cargo run`
+```ssh
+cargo run
+```
 
 should make the work.
 
-This now defaults to use our dev server at `knilxof.org`.
+This now defaults to use our dev server at `knilxof.org` and runs with TLS support. If you don't need to test WebPush (unlikely for the demo, but you may want to for other tests) you can try running the box without TLS support like this:
 
-**Note**: This will run with TLS support. There are currently some [issues](https://github.com/fxbox/foxbox/issues/358) with this on Linux.
+```ssh
+cargo run --disable-tls
+```
 
-If you see this panic:
+### Known issues running the box
 
-`thread 'Registrar' panicked at 'called `Result::unwrap()` on an `Err` value: Error { repr: Os { code: 2, message: "No such file or directory" } }', ../src/libcore/result.rs:746`
+* TLS is currently not supported on Linux. Check this [issue](https://github.com/fxbox/foxbox/issues/358) to follow its progress.
 
-and you are on Mac, try removing the `certs` folder and running `cargo run` again.
+* Try removing the `certs` folder and running `cargo run` again if you see this panic on Mac:
 
-If you don't need to test WebPush (unlikely for the demo, but you may want to for other tests) you can try running the box without TLS support like this:
-
-`cargo run --disable-tls`
+```ssh
+thread 'Registrar' panicked at 'called `Result::unwrap()` on an `Err` value: Error { repr: Os { code: 2, message: "No such file or directory" } }', ../src/libcore/result.rs:746
+```
 
 ### Cleaning up
-
+If you want to start over.
 ```sh
 # From the foxbox/ directory
 $ rm ~/.local/share/foxbox/
 $ \rm -Rf certs/
 ```
+This cleans the profile folder (containing the users, config and recipes databases).
 
 ### Creating account and capturing token
 
