@@ -138,8 +138,90 @@ Note: the Fibaro Motion Sensor does not need to be paired in secure mode but the
 - Who can help me if it doesn't work? JulienW
 
 ### IP Camera
-TBD: @dhylands, @jlorenzo
+### IP Camera
 
+#### Pairing
+
+No specific pairing is required.
+
+### How do I check that the camera has been detected?
+
+You should see an INFO line in the foxbox console output which looks something like this:
+```
+[2016-04-13 13:07:51.915] (10670) INFO  Adding IpCamera ae67e622-7a66-465e-bab0-28107b26d795 Manufacturer: D-Link Model: DCS-5010L Name: DCS-5010L(192.168.0.134:80)
+```
+
+If you run foxbox with --disable-tls, you can also run svc.py from tools/scripts:
+```
+> ./svc.py --service=ip-camera
+Adapter: ip-camera@link.mozilla.org ID: service:ae67e622-7a66-465e-bab0-28107b26d795@link.mozilla.org
+  setters:
+    setter:password.ae67e622-7a66-465e-bab0-28107b26d795@link.mozilla.org
+    setter:snapshot.ae67e622-7a66-465e-bab0-28107b26d795@link.mozilla.org
+    setter:username.ae67e622-7a66-465e-bab0-28107b26d795@link.mozilla.org
+  getters:
+    getter:image_list.ae67e622-7a66-465e-bab0-28107b26d795@link.mozilla.org
+    getter:image_newest.ae67e622-7a66-465e-bab0-28107b26d795@link.mozilla.org
+    getter:password.ae67e622-7a66-465e-bab0-28107b26d795@link.mozilla.org
+    getter:username.ae67e622-7a66-465e-bab0-28107b26d795@link.mozilla.org
+```
+
+### How long does it take?
+
+On my home network, I have 4 cameras (all connected via Wifi) and they all show
+up within a second or so of starting foxbox. The cameras use UPnP and the
+D-Link cameras broadcasts itself once every 3 minutes. So if the UPnP broadcast
+when foxbox starts is missed, then it should see one from the camera sometime
+in the next 3-minutes.
+
+### Configuration
+
+Once you know the IP address of the camera (which you can determine by using the
+log, or by using an Android network scanner like Fing, then you'll want to
+configure the camera.
+
+Browse to the camera's IP address. You'll need to login to the camera. The
+factory shipped username is 'admin' and the password is blank.
+
+#### Update the firmware
+
+All of the cameras that I purchased came with really old firmware on them.
+At least with the Android "mydlink lite" app, I found that they worked much
+better after upgrading the firmware.
+
+* Download the latest firmware for your camera. For example, for the DCS-5010L,
+this page: http://support.dlink.ca/ProductInfo.aspx?m=DCS-5010L (click on Downloads)
+had 1.13.05 available when this wiki was written. For different models, enter
+the model number in the search at the top.
+* Brose to the camera
+* Click on the Maintenance tab (across the top) and then click on "Firmware Upgrade"
+* Follow the directions.
+
+#### Change the password (if desired)
+
+* Browse to the camera
+* Click on the Maintenance Tab
+* Click on Admin on the left hand side
+* Enter the old and new passwords and click Apply
+
+The current camera adapter has getters/setters so that you can tell the camera
+adapter what the username and password is, but I don't think that there is any
+UI for this.
+
+#### Change the permissions for screen shots
+
+* Browse to the camera
+* Click on the Maintenance Tab
+* Click on Admin on the left hand side
+* In the middle of the page, in the "Server Settings" section, change the
+"Snapshot URL Authentication" from Enable to Disable.
+* Click Apply
+
+### Who can help me if it doesn't work?
+
+Ask dhylands
+
+typically show up 
 - TBD: How do I pair the device?
 - TBD: How do I check that it has been detected?
 - TBD: How long does it take?
