@@ -1,15 +1,31 @@
+This is a script detailing step-by-step how to run and prepare the G1 demos.
+
+As for all demos, assume that the person who was supposed to run the demo is stuck in the airplane and someone else has to do it instead, someone who has never used Foxbox and who is operating with 12 hours of jetlag, stress and an unreliable network. Oh, and it's raining, too.
+
 # Initial setup
 
 ## Setting up the Foxbox
-### Building
+### Cloning and building
+
+- TBD: What branch? (Once we are satisfied that the demos work, we'll want to freeze a branch).
+- TBD: What `features`?
+- TBD: Any environment variables?
+
 TBD: @aosmond, @ferjm
 
 ### Cleaning up stale recipes and certs
 
 ```sh
+# From the foxbox/ directory
 $ rm ~/.local/share/foxbox/thinkerbell_scripts.sqlite
 $ \rm -Rf certs/
 ```
+
+### Launching
+
+TBD: Full command-line, including command-line options and environment variables.
+
+TBD: @aosmond, @ferjm
 
 ### Creating account and capturing token
 TBD: @aosmond, @ferjm
@@ -37,8 +53,7 @@ TBD: @aosmond, @ferjm, @gmarty, @francisco
 ## Pushing the Recipe (skip this step if the Front-end can handle Recipes)
 
 ```
-curl -X PUT http://localhost:3000/api/v1/channels/set -d -d '{"select":{"kind":"AddThinkerbellRule"},"value":{"ThinkerbellRule":{"name":"When there is movement in my bedroom, inform the user.0.33434943932748296","source":"{\"name\":\"When there is movement in my bedroom, inform the user.0.33434943932748296\",\"rules\":[{\"conditions\":[{\"source\":[{\"kind\":\"OpenClosed\",\"tags\":[]}],\"kind\":\"OpenClosed\",\"range\":{\"Eq\":{\"OpenClosed\":\"Open\"}}}],\"execute\":[{\"destination\":[{\"tags\":[]}],\"kind\":\"TakeSnapshot\",\"value\":{\"Unit\":null}},{\"destination\":[{\"kind\":\"WebPushNotify\"}],\"kind\":\"WebPushNotify\",\"value\":{\"WebPushNotify\":{\"message\":\"Your bedroom patio door has just been opened. Here is a photo of what I see.\",\"resource\":\"<This is a placeholder, apparently, it's not really needed>\"}}}]}]}"}}}
-'
+curl -X PUT http://localhost:3000/api/v1/channels/set -d -d '{"select":{"kind":"AddThinkerbellRule"},"value":{"ThinkerbellRule":{"name":"When there is movement in my bedroom, inform the user.0.33434943932748296","source":"{\"name\":\"When there is movement in my bedroom, inform the user.0.33434943932748296\",\"rules\":[{\"conditions\":[{\"source\":[{\"kind\":\"OpenClosed\",\"tags\":[]}],\"kind\":\"OpenClosed\",\"range\":{\"Eq\":{\"OpenClosed\":\"Open\"}}}],\"execute\":[{\"destination\":[{\"tags\":[]}],\"kind\":\"TakeSnapshot\",\"value\":{\"Unit\":null}},{\"destination\":[{\"kind\":\"WebPushNotify\"}],\"kind\":\"WebPushNotify\",\"value\":{\"WebPushNotify\":{\"message\":\"Your bedroom patio door has just been opened. Here is a photo of what I see.\",\"resource\":\"<This is a placeholder, apparently, it's not really needed>\"}}}]}]}"}}}'
 ```
 
 TBD: @aosmond, @ferjm Add the token.
@@ -56,8 +71,9 @@ TBD: @cr, @jlorenzo
 
 ## Setting up the Front-end
 
-- TBD: Do we need to be on the same network? -- @Yoric
-- TBD: Do we need the application to be pre-opened? -- @Yoric
+- TBD: Do we need to be on the same network?
+- TBD: Do we need the application to be pre-opened?
+- TBD: Anything else?
 
 TBD: @aosmond, @ferjm, @gmarty, @francisco
 
