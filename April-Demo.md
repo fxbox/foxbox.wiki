@@ -1,0 +1,53 @@
+# Demo 1
+
+**Description** Pilot Scene: When John is away from home, Foxbox alerts him of an intruder barging in through the patio door (Notification says: “Your bedroom patio door has just been opened. Here is a photo of what I see".)
+
+## Setting up the Foxbox
+### Building
+TBD: @aosmond, @ferjm
+
+### Creating account and capturing token
+TBD: @aosmond, @ferjm
+
+
+## Setting up the Devices
+### Motion Sensor or Window Opened Detector
+TBD: @julienw
+
+### IP Camera
+TBD: @dhylands, @jlorenzo
+
+## Setting up the Front-end
+TBD: @aosmond, @ferjm, @gmarty, @francisco
+
+## Pushing the Recipe (skip this step if the Front-end can handle Recipes)
+
+```
+curl -X PUT http://localhost:3000/api/v1/channels/set -d -d '{"select":{"kind":"AddThinkerbellRule"},"value":{"ThinkerbellRule":{"name":"When there is movement in my bedroom, inform the user.0.1474076365034529","source":"{\"name\":\"When there is movement in my bedroom, inform the user.0.1474076365034529\",\"rules\":[{\"conditions\":[{\"source\":[{\"kind\":\"OpenClosed\",\"tags\":[]}],\"kind\":\"OpenClosed\",\"range\":{\"Eq\":{\"OpenClosed\":\"Open\"}}}],\"execute\":[{\"destination\":[{\"tags\":[]}],\"kind\":\"TakeSnapshot\",\"value\":{\"Unit\":null}},{\"destination\":[{\"kind\":\"WebPushNotify\"}],\"kind\":\"WebPushNotify\",\"value\":{\"WebPushNotify\":{\"message\":\"There is someone in your bedroom!\",\"resource\":\"<This is a placeholder, apparently, it's not really needed>\"}}}]}]}"}}}'
+```
+
+TBD: @aosmond, @ferjm Add the token.
+
+# Demo 2
+
+**Description** When Alex leaves home in a hurry, Foxbox takes care of locking front door and turning off kitchen lights and notifies Alex of the same. Notification says: "Hello Alex, I've turned your kitchen lights off & locked the door for you. Have a wonderful day"!
+
+## Setting up the Foxbox
+### Building
+TBD: @aosmond, @ferjm
+
+### Creating account and capturing token
+TBD: @aosmond, @ferjm
+
+## Setting up the Devices
+TBD: @julienw
+
+## Setting up the Front-end
+TBD: @aosmond, @ferjm, @gmarty, @francisco
+
+## Pushing the Recipe (skip this step if the Front-end can handle Recipes)
+TBD: @yoric
+
+```
+curl -X PUT http://localhost:3000/api/v1/channels/set -d '{"select":{"kind":"AddThinkerbellRule"},"value":{"ThinkerbellRule":{"name":"When nobody is home, close the lock, turn off everything.","source":"{\"name\":\"When nobody is home, close the lock, turn off everything.\",\"rules\":[{\"conditions\":[{\"source\":[{\"kind\":\"OpenClosed\"}],\"kind\":\"OpenClosed\",\"range\":{\"Eq\":{\"OpenClosed\":\"Closed\"}},\"duration\":10}],\"execute\":[{\"destination\":[{\"tags\":[]}],\"kind\":\"LightOn\",\"value\":{\"OnOff\":\"Off\"}},{\"destination\":[{\"tags\":[]}],\"kind\":\"DoorLocked\",\"value\":{\"DoorLocked\":\"Locked\"}},{\"destination\":[{\"kind\":\"WebPushNotification\"}],\"kind\":\"WebPushNotification\",\"value\":\"Hello Alex, I have turned your kitchen lights off & locked the door for you. Have a wonderful day!\"}]}]}"}}}'
+```
