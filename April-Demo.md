@@ -30,6 +30,9 @@ TBD: Who should I contact if I can't launch it?
 TBD: @aosmond, @ferjm
 
 ### Creating account and capturing token
+
+TBD: Do we need to capture the token for WebPush to work? If we have test confirmation (with @gmarty/@francisco) that this is not necessary, probably remove this section.
+
 TBD: @aosmond, @ferjm
 
 
