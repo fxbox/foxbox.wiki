@@ -99,12 +99,7 @@ TBD: @aosmond, @ferjm Add the token.
 ### Motion Sensor / Door Lock
 Note: the Fibaro Motion Sensor does not need to be paired in secure mode but the Door/Window Detector needs it. The Lock very likely needs to be paired in secure mode.
 
-TBD: @julienw
-
-- TBD: How do I pair the device?
-- TBD: How do I check that it has been detected?
-- TBD: How long does it take?
-- TBD: Who can help me if it doesn't work?
+Otherwise [follow the guide above](#motion-sensor-or-doorwindow-detector).
 
 ### Lights
 TBD: @cr, @jlorenzo
