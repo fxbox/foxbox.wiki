@@ -54,12 +54,25 @@ This cleans the profile folder (containing the users, config and recipes databas
 ### Who to contact in case of issues setting up the box.
 @ferjm, @sgiles, @michielbdejong
 
-### Authentication
+## Authentication
 
+### With the demo app
+* Go to https://fxbox.github.io/app
+* You should see [this screen](http://i.imgur.com/Q13OzZm.png).
+* Click on the 'Log in' button. This will redirect you to the box.
+* If you have not previously created an admin account, [you will be asked](http://i.imgur.com/AdCuLKy.png) to enter a password twice.
+* If you already have setup the box's admin account, [you will be asked](http://i.imgur.com/cy8ekVl.png) to enter the admin password.
+* After entering the password(s) you should see [this screen](http://i.imgur.com/xiqDFx2.png).
+
+
+### Without the demo app (REST API)
+//TODO(ferjm)
 TBD: Do we need to capture the token for WebPush to work? If we have test confirmation (with @gmarty/@francisco) that this is not necessary, probably remove this section.
 
 TBD: @aosmond, @ferjm
 
+### Known issues
+//TODO(ferjm)
 
 # Demo 1
 
