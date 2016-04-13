@@ -116,8 +116,8 @@ For example:
 
 ### Cleaning stuff
 If you find issues creating the admin user or login in the box, you can try starting from scratch by:
-1. Removing the users DB located at ~/.local/share/foxbox/users.sqlite
-2. If you are using the app, cleaning the session by running `foxbox.clear()` from the [web console](https://developer.mozilla.org/en/docs/Tools/Web_Console)
+*  Removing the users DB located at ~/.local/share/foxbox/users.sqlite
+* If you are using the app, cleaning the session by running `foxbox.clear()` from the [web console](https://developer.mozilla.org/en/docs/Tools/Web_Console)
 
 ### Getting help
 @ferjm on #foxlink IRC channel
