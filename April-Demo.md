@@ -28,6 +28,10 @@ TBD: @julienw
 TBD: @dhylands, @jlorenzo
 
 ## Setting up the Front-end
+
+- TBD: Do we need to be on the same network? -- @Yoric
+- TBD: Do we need the application to be pre-opened? -- @Yoric
+
 TBD: @aosmond, @ferjm, @gmarty, @francisco
 
 ## Pushing the Recipe (skip this step if the Front-end can handle Recipes)
@@ -44,14 +48,23 @@ TBD: @aosmond, @ferjm Add the token.
 > When Alex leaves home in a hurry, Foxbox takes care of locking front door and turning off kitchen lights and notifies Alex of the same. Notification says: "Hello Alex, I've turned your kitchen lights off & locked the door for you. Have a wonderful day"!
 
 ## Setting up the Devices
+### Motion Sensor / Door Closed
 TBD: @julienw
 
+### Lights
+TBD: @cr, @jlorenzo
+
 ## Setting up the Front-end
+
+- TBD: Do we need to be on the same network? -- @Yoric
+- TBD: Do we need the application to be pre-opened? -- @Yoric
+
 TBD: @aosmond, @ferjm, @gmarty, @francisco
 
 ## Pushing the Recipe (skip this step if the Front-end can handle Recipes)
-TBD: @yoric
 
 ```
 curl -X PUT http://localhost:3000/api/v1/channels/set -d '{"select":{"kind":"AddThinkerbellRule"},"value":{"ThinkerbellRule":{"name":"When nobody is home, close the lock, turn off everything.","source":"{\"name\":\"When nobody is home, close the lock, turn off everything.\",\"rules\":[{\"conditions\":[{\"source\":[{\"kind\":\"OpenClosed\"}],\"kind\":\"OpenClosed\",\"range\":{\"Eq\":{\"OpenClosed\":\"Closed\"}},\"duration\":10}],\"execute\":[{\"destination\":[{\"tags\":[]}],\"kind\":\"LightOn\",\"value\":{\"OnOff\":\"Off\"}},{\"destination\":[{\"tags\":[]}],\"kind\":\"DoorLocked\",\"value\":{\"DoorLocked\":\"Locked\"}},{\"destination\":[{\"kind\":\"WebPushNotification\"}],\"kind\":\"WebPushNotification\",\"value\":\"Hello Alex, I have turned your kitchen lights off & locked the door for you. Have a wonderful day!\"}]}]}"}}}'
 ```
+
+TBD: @aosmond, @ferjm Add the token.
