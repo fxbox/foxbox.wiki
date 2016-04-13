@@ -77,11 +77,14 @@ In case of success, this will result in the following response:
 {"thinkerbell-rule-add": null}
 ```
 
+Rules are persisted across restarts. If this works once, this should continue working until you delete the rule/the db.
+
 TBD: @aosmond, @ferjm Add the token.
 
 **In case of problem**
 
 - `curl: (52) Empty reply from server` You have a network problem. Do you have a public IP?
+- Syntax Error: Contact @Yoric
 
 # Demo 2
 
@@ -125,8 +128,11 @@ In case of success, this will result in the following response:
 {"thinkerbell-rule-add": null}
 ```
 
+Rules are persisted across restarts. If this works once, this should continue working until you delete the rule/the db.
+
 TBD: @aosmond, @ferjm Add the token.
 
 **In case of problem**
 
 - `curl: (52) Empty reply from server` You have a network problem. Do you have a public IP?
+- Syntax Error: Contact @Yoric
