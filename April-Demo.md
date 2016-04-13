@@ -51,7 +51,10 @@ $ \rm -Rf certs/
 ```
 This cleans the profile folder (containing the users, config and recipes databases).
 
-### Creating account and capturing token
+### Who to contact in case of issues setting up the box.
+@ferjm, @sgiles, @michielbdejong
+
+### Authentication
 
 TBD: Do we need to capture the token for WebPush to work? If we have test confirmation (with @gmarty/@francisco) that this is not necessary, probably remove this section.
 
