@@ -140,7 +140,7 @@ Otherwise [follow the guide above](#motion-sensor-or-doorwindow-detector).
 
 ### Philips Hue lights
 
-Setting up the Philips Hue system requires **roughly five minutes**. You should have:
+Setting up the Philips Hue system requires **between five and ten minutes**. You should have:
 
 - The Philips Hue bridge (small white box with a huge round button on top)
 - Power supply for the Hue bridge
@@ -182,11 +182,25 @@ Pairing is permanent until the config file in ```~/.local/share/foxbox/foxbox.co
 
 #### Testing the setup
 
-To test the setup, you can temporarily run the Foxbox daemon **without TLS support** with ```cargo run -- --disable-tls``` and run the script ```docs/scripts/huedemo.sh```. It will blink all the connected Hue lights a couple of times and then quit with all the lights turned off – which is probably easier on your eyes than the "full bright white" setting a freshly powered-on Hue light usually greets you with. Don't forget to **restart the daemon one last time** without the ```--disable-tls``` option.
+To test the setup, you can temporarily run the Foxbox daemon **without authentication and TLS support**. First, change *Cargo.toml* from
+
+```
+[features]
+default = ["authentication"]
+```
+
+to
+
+```
+[features]
+default = []
+```
+
+and rebuild the Foxbox daemon. Then run it with ```cargo run -- --disable-tls``` and execute the script ```docs/scripts/huedemo.sh```. It will blink all the connected Hue lights a couple of times and then quit with all the lights turned off – which is probably easier on your eyes than the "full bright white" setting a freshly powered-on Hue light greets you with. Don't forget to **re-enable authentication, rebuild, and restart the daemon one last time** without the ```--disable-tls``` option.
 
 #### Getting help
 
-If things go wrong, contact Christiane Ruetten **cr** on the **#foxlink** IRC channel. Her mobile number is in the Mozilla phonebook.
+If things go wrong, contact Christiane Ruetten, **cr** on the **#foxlink** IRC channel. Her mobile number is in the Mozilla phone book.
  
 **TBD** Who is present in the office that day and can help with setting up Hue bridges?
 
