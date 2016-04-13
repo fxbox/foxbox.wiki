@@ -11,7 +11,7 @@ As for all demos, assume that the person who was supposed to run the demo is stu
 - TBD: What `features`?
 - TBD: Any environment variables?
 
-TBD: @aosmond, @ferjm
+TBD: @aosmond, @ferjm, @sgiles
 
 ### Cleaning up stale recipes and certs
 
