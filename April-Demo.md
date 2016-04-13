@@ -42,13 +42,15 @@ TBD: @aosmond, @ferjm
 > When John is away from home, Foxbox alerts him of an intruder barging in through the patio door (Notification says: “Your bedroom patio door has just been opened. Here is a photo of what I see".)
 
 ## Setting up the Devices
-### Motion Sensor or Window Opened Detector
-TBD: @julienw
+### Motion Sensor or Door/Window Detector
+Note: the Fibaro Motion Sensor does not need to be paired in secure mode but the Door/Window Detector needs it.
 
-- TBD: How do I pair the device?
-- TBD: How do I check that it has been detected?
-- TBD: How long does it take?
-- TBD: Who can help me if it doesn't work?
+* If this is due to be executed somewhere else than where it has been built, look at https://github.com/fxbox/openzwave-adapter/wiki#configuration-paths-and-deployment first. Especially if you don't run with `cargo run`.
+* How do I set up the zwave stick? Follow the information in https://github.com/fxbox/openzwave-adapter/wiki#access-a-controller.
+* How do I pair the device? Follow the information in https://github.com/fxbox/openzwave-adapter/wiki#pairing-devices-with-controllers
+* How do I check that it has been detected? Check [http://localhost:3000/api/v1/services](http://localhost:3000/api/v1/services). If you don't see your Getters, please follow the information in https://github.com/fxbox/openzwave-adapter/wiki#troobleshooting-getting-values. If you don't see your Services please follow the information in https://github.com/fxbox/openzwave-adapter/wiki#access-a-controller.
+- How long does it take? between 15 and 30 minutes.
+- Who can help me if it doesn't work? JulienW
 
 ### IP Camera
 TBD: @dhylands, @jlorenzo
@@ -94,7 +96,9 @@ TBD: @aosmond, @ferjm Add the token.
 > When Alex leaves home in a hurry, Foxbox takes care of locking front door and turning off kitchen lights and notifies Alex of the same. Notification says: "Hello Alex, I've turned your kitchen lights off & locked the door for you. Have a wonderful day"!
 
 ## Setting up the Devices
-### Motion Sensor / Door Closed
+### Motion Sensor / Door Lock
+Note: the Fibaro Motion Sensor does not need to be paired in secure mode but the Door/Window Detector needs it. The Lock very likely needs to be paired in secure mode.
+
 TBD: @julienw
 
 - TBD: How do I pair the device?
