@@ -42,11 +42,22 @@ TBD: @aosmond, @ferjm
 ### Motion Sensor or Window Opened Detector
 TBD: @julienw
 
+- TBD: How do I pair the device?
+- TBD: How do I check that it has been detected?
+- TBD: How long does it take?
+- TBD: Who can help me if it doesn't work?
+
 ### IP Camera
 TBD: @dhylands, @jlorenzo
 
+- TBD: How do I pair the device?
+- TBD: How do I check that it has been detected?
+- TBD: How long does it take?
+- TBD: Who can help me if it doesn't work?
+
 ## Setting up the Front-end
 
+- TBD: How do I check that everything is setup correctly?
 - TBD: Do we need to be on the same network? -- @Yoric
 - TBD: Do we need the application to be pre-opened? -- @Yoric
 
@@ -58,6 +69,12 @@ This assumes that Foxbox is running.
 
 ```
 curl -X PUT http://localhost:3000/api/v1/channels/set -d -d '{"select":{"kind":"AddThinkerbellRule"},"value":{"ThinkerbellRule":{"name":"When there is movement in my bedroom, inform the user.0.33434943932748296","source":"{\"name\":\"When there is movement in my bedroom, inform the user.0.33434943932748296\",\"rules\":[{\"conditions\":[{\"source\":[{\"kind\":\"OpenClosed\",\"tags\":[]}],\"kind\":\"OpenClosed\",\"range\":{\"Eq\":{\"OpenClosed\":\"Open\"}}}],\"execute\":[{\"destination\":[{\"tags\":[]}],\"kind\":\"TakeSnapshot\",\"value\":{\"Unit\":null}},{\"destination\":[{\"kind\":\"WebPushNotify\"}],\"kind\":\"WebPushNotify\",\"value\":{\"WebPushNotify\":{\"message\":\"Your bedroom patio door has just been opened. Here is a photo of what I see.\",\"resource\":\"<This is a placeholder, apparently, it's not really needed>\"}}}]}]}"}}}'
+```
+
+In case of success, this will result in the following response:
+
+```
+{"thinkerbell-rule-add": null}
 ```
 
 TBD: @aosmond, @ferjm Add the token.
@@ -74,11 +91,22 @@ TBD: @aosmond, @ferjm Add the token.
 ### Motion Sensor / Door Closed
 TBD: @julienw
 
+- TBD: How do I pair the device?
+- TBD: How do I check that it has been detected?
+- TBD: How long does it take?
+- TBD: Who can help me if it doesn't work?
+
 ### Lights
 TBD: @cr, @jlorenzo
 
+- TBD: How do I pair the device?
+- TBD: How do I check that it has been detected?
+- TBD: How long does it take?
+- TBD: Who can help me if it doesn't work?
+
 ## Setting up the Front-end
 
+- TBD: How do I check that everything is setup correctly?
 - TBD: Do we need to be on the same network?
 - TBD: Do we need the application to be pre-opened?
 - TBD: Anything else?
@@ -89,6 +117,12 @@ TBD: @aosmond, @ferjm, @gmarty, @francisco
 
 ```
 curl -X PUT http://localhost:3000/api/v1/channels/set -d '{"select":{"kind":"AddThinkerbellRule"},"value":{"ThinkerbellRule":{"name":"When nobody is home, close the lock, turn off everything.","source":"{\"name\":\"When nobody is home, close the lock, turn off everything.\",\"rules\":[{\"conditions\":[{\"source\":[{\"kind\":\"OpenClosed\"}],\"kind\":\"OpenClosed\",\"range\":{\"Eq\":{\"OpenClosed\":\"Closed\"}},\"duration\":10}],\"execute\":[{\"destination\":[{\"tags\":[]}],\"kind\":\"LightOn\",\"value\":{\"OnOff\":\"Off\"}},{\"destination\":[{\"tags\":[]}],\"kind\":\"DoorLocked\",\"value\":{\"DoorLocked\":\"Locked\"}},{\"destination\":[{\"kind\":\"WebPushNotification\"}],\"kind\":\"WebPushNotification\",\"value\":\"Hello Alex, I have turned your kitchen lights off & locked the door for you. Have a wonderful day!\"}]}]}"}}}'
+```
+
+In case of success, this will result in the following response:
+
+```
+{"thinkerbell-rule-add": null}
 ```
 
 TBD: @aosmond, @ferjm Add the token.
