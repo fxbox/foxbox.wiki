@@ -25,6 +25,8 @@ $ \rm -Rf certs/
 
 TBD: Full command-line, including command-line options and environment variables.
 
+TBD: Who should I contact if I can't launch it?
+
 TBD: @aosmond, @ferjm
 
 ### Creating account and capturing token
@@ -50,13 +52,19 @@ TBD: @dhylands, @jlorenzo
 
 TBD: @aosmond, @ferjm, @gmarty, @francisco
 
-## Pushing the Recipe (skip this step if the Front-end can handle Recipes)
+## Pushing the Recipe from the command-line (skip this step if the Front-end can generate this Recipe)
+
+This assumes that Foxbox is running.
 
 ```
 curl -X PUT http://localhost:3000/api/v1/channels/set -d -d '{"select":{"kind":"AddThinkerbellRule"},"value":{"ThinkerbellRule":{"name":"When there is movement in my bedroom, inform the user.0.33434943932748296","source":"{\"name\":\"When there is movement in my bedroom, inform the user.0.33434943932748296\",\"rules\":[{\"conditions\":[{\"source\":[{\"kind\":\"OpenClosed\",\"tags\":[]}],\"kind\":\"OpenClosed\",\"range\":{\"Eq\":{\"OpenClosed\":\"Open\"}}}],\"execute\":[{\"destination\":[{\"tags\":[]}],\"kind\":\"TakeSnapshot\",\"value\":{\"Unit\":null}},{\"destination\":[{\"kind\":\"WebPushNotify\"}],\"kind\":\"WebPushNotify\",\"value\":{\"WebPushNotify\":{\"message\":\"Your bedroom patio door has just been opened. Here is a photo of what I see.\",\"resource\":\"<This is a placeholder, apparently, it's not really needed>\"}}}]}]}"}}}'
 ```
 
 TBD: @aosmond, @ferjm Add the token.
+
+**In case of problem**
+
+- `curl: (52) Empty reply from server` You have a network problem. Do you have a public IP?
 
 # Demo 2
 
@@ -77,10 +85,14 @@ TBD: @cr, @jlorenzo
 
 TBD: @aosmond, @ferjm, @gmarty, @francisco
 
-## Pushing the Recipe (skip this step if the Front-end can handle Recipes)
+## Pushing the Recipe (skip this step if the Front-end can generate and push this Recipe)
 
 ```
 curl -X PUT http://localhost:3000/api/v1/channels/set -d '{"select":{"kind":"AddThinkerbellRule"},"value":{"ThinkerbellRule":{"name":"When nobody is home, close the lock, turn off everything.","source":"{\"name\":\"When nobody is home, close the lock, turn off everything.\",\"rules\":[{\"conditions\":[{\"source\":[{\"kind\":\"OpenClosed\"}],\"kind\":\"OpenClosed\",\"range\":{\"Eq\":{\"OpenClosed\":\"Closed\"}},\"duration\":10}],\"execute\":[{\"destination\":[{\"tags\":[]}],\"kind\":\"LightOn\",\"value\":{\"OnOff\":\"Off\"}},{\"destination\":[{\"tags\":[]}],\"kind\":\"DoorLocked\",\"value\":{\"DoorLocked\":\"Locked\"}},{\"destination\":[{\"kind\":\"WebPushNotification\"}],\"kind\":\"WebPushNotification\",\"value\":\"Hello Alex, I have turned your kitchen lights off & locked the door for you. Have a wonderful day!\"}]}]}"}}}'
 ```
 
 TBD: @aosmond, @ferjm Add the token.
+
+**In case of problem**
+
+- `curl: (52) Empty reply from server` You have a network problem. Do you have a public IP?
