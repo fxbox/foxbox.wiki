@@ -101,13 +101,56 @@ Note: the Fibaro Motion Sensor does not need to be paired in secure mode but the
 
 Otherwise [follow the guide above](#motion-sensor-or-doorwindow-detector).
 
-### Lights
-TBD: @cr, @jlorenzo
+### Philips Hue lights
 
-- TBD: How do I pair the device?
-- TBD: How do I check that it has been detected?
-- TBD: How long does it take?
-- TBD: Who can help me if it doesn't work?
+Setting up the Philips Hue system requires **roughly five minutes*. You should have:
+
+- The Philips Hue bridge (small white box with a huge round button on top)
+- Power supply for the Hue bridge
+- An Ethernet cable and a port to hook it up to
+- One or more Philips Hue light bulbs
+- A matching number of free E27 light sockets or appropriate adapters
+
+#### Setting up the Hue lights
+
+The Philips Hue bridge comes with a set of light bulbs which are pre-paired with their bridge. This requires no additional setup. Light bulbs must be screwed into regular **E27 light bulb sockets** and **supplied with power**.
+
+#### Setting up the Hue bridge
+
+The Hue bridge requires power via its power supply and an Ethernet connection to the local network. The Hue bridge and the Foxbox daemon must be **connected to the same network**. Internet connection for the Hue bridge is desirable (potentially faster discovery), but not mandatory for operation. Once the Hue bridge is connected and **fully booted up** (takes one to two minutes), two blue LEDs (if Internet connection unavailable) or three blue lights (Internet connection available) light up on its surface.
+
+#### Pairing with the Foxbox Daemon
+
+Once the Hue bridge is connected and fully booted, and the Hue lights are in place, (re-)start the Foxbox daemon and observe the log output. You should see two lines:
+
+```
+[2016-04-13 19:52:37.751] INFO  Starting Hue Hub Service for 001788fffe22f7f1
+[2016-04-13 19:52:37.799] WARN  Philips Hue detected but not paired. Please, push pairing button on Philips Hue Bridge ID 001788fffe22f7f1 to start using it.
+```
+
+At this point, you must press the pairing button on the Hue bridge. It's the giant round button covering most of the bridge's top surface. You have two minutes to complete the pairing process before a timeout occurs. In that case, you need to restart the Foxbox daemon and try again. The timeout is announced on the console as:
+
+```
+[2016-04-13 19:54:37.851] WARN  Pairing timeout with Philips Hue Bridge ID 001788fffe22f7f1
+```
+
+Pairing is permanent until the config file in ```~/.local/share/foxbox/foxbox.conf``` is deleted. The daemon will **not need to be paired again after restart**. Successful pairing is announced on the console as follows:
+
+```
+[2016-04-13 19:55:32.122] INFO  Connected to Philips Hue bridge model BSB002, ID 001788FFFE22F7F1, software version 01031131, IP address 172.16.0.6
+[2016-04-13 19:55:32.265] INFO  New Philips Hue Extended Color Light service for light 1 on bridge 001788fffe22f7f1
+[2016-04-13 19:55:32.273] INFO  New Philips Hue Extended Color Light service for light 2 on bridge 001788fffe22f7f1
+[2016-04-13 19:55:32.289] INFO  New Philips Hue Extended Color Light service for light 3 on bridge 001788fffe22f7f1
+```
+
+#### Testing the setup
+
+To test the setup, you can temporarily run the Foxbox daemon **without TLS support** with ```cargo run -- --disable-tls``` and run the script ```docs/scripts/huedemo.sh```. It will blink all the connected Hue lights a couple of times and then quit with all the lights turned off – which is probably easier on your eyes than the "full bright white" setting a freshly powered-on Hue light usually greets you with. Don't forget to **restart the daemon one last time** without the ```--disable-tls``` option.
+
+#### Getting help
+
+**TBD** Who is present in the office that day and can help with setting up Hue bridges?
+
 
 ## Setting up the Front-end
 
