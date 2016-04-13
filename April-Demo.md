@@ -5,36 +5,50 @@ As for all demos, assume that the person who was supposed to run the demo is stu
 # Initial setup
 
 ## Setting up the Foxbox
-### Cloning and building
 
-- TBD: What branch? (Once we are satisfied that the demos work, we'll want to freeze a branch).
-- TBD: What `features`?
-- TBD: Any environment variables?
+### Cloning the code.
+At the point this guide was written the HEAD revision was /*(ferjm)TODO: get latest rev with webpush mac support*/
 
-TBD: @aosmond, @ferjm, @sgiles
+### Building
 
-### Cleaning up stale recipes and certs
+Install these [dependencies](https://github.com/fxbox/foxbox#build-requirements) and run
+
+`cargo build`
+
+### Running the box
+Simply running
+
+`cargo run`
+
+should make the work.
+
+This now defaults to use our dev server at `knilxof.org`.
+
+**Note**: This will run with TLS support. There are currently some [issues](https://github.com/fxbox/foxbox/issues/358) with this on Linux.
+
+If you see this panic:
+
+`thread 'Registrar' panicked at 'called `Result::unwrap()` on an `Err` value: Error { repr: Os { code: 2, message: "No such file or directory" } }', ../src/libcore/result.rs:746`
+
+and you are on Mac, try removing the `certs` folder and running `cargo run` again.
+
+If you don't need to test WebPush (unlikely for the demo, but you may want to for other tests) you can try running the box without TLS support like this:
+
+`cargo run --disable-tls`
+
+### Cleaning up
 
 ```sh
 # From the foxbox/ directory
-$ rm ~/.local/share/foxbox/thinkerbell_scripts.sqlite
+$ rm ~/.local/share/foxbox/
 $ \rm -Rf certs/
 ```
-
-### Launching
-
-TBD: Full command-line, including command-line options and environment variables.
-
-TBD: Who should I contact if I can't launch it?
-
-TBD: @aosmond, @ferjm
 
 ### Creating account and capturing token
 
 TBD: Do we need to capture the token for WebPush to work? If we have test confirmation (with @gmarty/@francisco) that this is not necessary, probably remove this section.
 
 TBD: @aosmond, @ferjm
-
 
 
 # Demo 1
