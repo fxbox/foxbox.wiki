@@ -138,18 +138,17 @@ Note: the Fibaro Motion Sensor does not need to be paired in secure mode but the
 - Who can help me if it doesn't work? JulienW
 
 ### IP Camera
-### IP Camera
-
 #### Pairing
 
 No specific pairing is required.
 
 ### How do I check that the camera has been detected?
-
 You should see an INFO line in the foxbox console output which looks something like this:
 ```
 [2016-04-13 13:07:51.915] (10670) INFO  Adding IpCamera ae67e622-7a66-465e-bab0-28107b26d795 Manufacturer: D-Link Model: DCS-5010L Name: DCS-5010L(192.168.0.134:80)
 ```
+
+You could also browse to http://localhost:3000/api/v1/services and look for a service with an adapter that starts with ip-camera.
 
 If you run foxbox with --disable-tls, you can also run svc.py from tools/scripts:
 ```
@@ -219,7 +218,7 @@ UI for this.
 
 ### Who can help me if it doesn't work?
 
-Ask dhylands
+Ask dhylands on #foxlink IRC channel
 
 typically show up 
 - TBD: How do I pair the device?
