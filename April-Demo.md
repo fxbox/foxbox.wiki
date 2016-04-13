@@ -34,6 +34,7 @@ cargo run --disable-tls
 
 ### Known issues running the box
 
+* You will find issues running the box if you have not clean your `certs` folder after LetsEncrypt support [landed](https://github.com/fxbox/foxbox/pull/281).
 * TLS is currently not supported on Linux. Check this [issue](https://github.com/fxbox/foxbox/issues/358) to follow its progress.
 
 * Try removing the `certs` folder and running `cargo run` again if you see this panic on Mac:
