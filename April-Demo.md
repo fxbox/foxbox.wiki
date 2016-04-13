@@ -51,8 +51,8 @@ $ \rm -Rf certs/
 ```
 This cleans the profile folder (containing the users, config and recipes databases).
 
-### Who to contact in case of issues setting up the box.
-@ferjm, @sgiles, @michielbdejong
+### Getting help
+@ferjm, @sgiles, @michielbdejong on #foxlink IRC channel
 
 ## Authentication
 
@@ -63,16 +63,62 @@ This cleans the profile folder (containing the users, config and recipes databas
 * If you have not previously created an admin account, [you will be asked](http://i.imgur.com/AdCuLKy.png) to enter a password twice.
 * If you already have setup the box's admin account, [you will be asked](http://i.imgur.com/cy8ekVl.png) to enter the admin password.
 * After entering the password(s) you should see [this screen](http://i.imgur.com/xiqDFx2.png).
+* The app stores the session and you shouldn't worry about manually authenticating any request. All happens under the hood.
 
 
 ### Without the demo app (REST API)
-//TODO(ferjm)
-TBD: Do we need to capture the token for WebPush to work? If we have test confirmation (with @gmarty/@francisco) that this is not necessary, probably remove this section.
 
-TBD: @aosmond, @ferjm
+Requests to endpoints that require user authentication (basically all except `/users/setup`, `/users/login` and `/ping`) must contain a header including a signed [JWT](https://jwt.io/).
 
-### Known issues
-//TODO(ferjm)
+To obtain a signed JWT you need to make use of the users [REST API](https://github.com/fxbox/users/blob/master/doc/API.md REST API):
+
+* If you already have a user, you can request a new session token sending a POST request to the `/users/login` endpoint including a basic authorization header with username:password encoded in Base64 according to [RFC2617](http://www.ietf.org/rfc/rfc2617.txt).
+```ssh
+   POST /users/login HTTP/1.1
+   Content-Type: application/json
+   Authorization: Basic QWxhZGRpbjpPcGVuU2VzYW1l
+```
+
+* If you do not have an admin user registered in the box, you'll need to create one. To do that you need to send a POST request to the `/users/setup` endpoint with a body including the user name, user email and user password.
+```ssh
+   POST /users/setup HTTP/1.1
+   Content-Type: application/json
+   {
+     "email": "user@domain.org",
+     "username": "Pepe",
+     "password": "whatever"
+   }
+```
+
+In both cases successful responses will contain the session token.
+```ssh
+   HTTP/1.1 201 OK
+   Connection: close
+   {
+     "session_token":  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjEiLCJuYW1lIjoidXNlcm5hbWUifQ.IEMuCIdMp53kiUUoBhrxv1GAPQn2L5cqhxNmCc9f_gc"
+   }
+```
+
+This token is the one that you need to use to make requests to the boxes' endpoints that requires authentication. Use the JWT with this header:
+```json
+   {
+    "Authorization": "Bearer <jwt>"
+   }
+```
+For example:
+```ssh
+   POST /api/v1/services HTTP/1.1
+   Content-Type: application/json
+   Authorization: Bearer eyJ0eXAiOiJKV1QiLCJraWQiOm51bGwsImFsZyI6IkhTMjU2In0.eyJpZCI6MiwibmFtZSI6ImFkbWluIn0.JNtvokupDl2hdqB+vER15y89qigPc4FviZfJOSR1Vso
+```
+
+### Cleaning stuff
+If you find issues creating the admin user or login in the box, you can try starting from scratch by:
+1. Removing the users DB located at ~/.local/share/foxbox/users.sqlite
+2. If you are using the app, cleaning the session by running `foxbox.clear()` from the [web console](https://developer.mozilla.org/en/docs/Tools/Web_Console)
+
+### Getting help
+@ferjm on #foxlink IRC channel
 
 # Demo 1
 
