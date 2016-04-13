@@ -3,16 +3,25 @@
 **Description** Pilot Scene: When John is away from home, Foxbox alerts him of an intruder barging in through the patio door (Notification says: “Your bedroom patio door has just been opened. Here is a photo of what I see".)
 
 ## Setting up the Foxbox
+### Building
 TBD: @aosmond, @ferjm
 
+### Creating account and capturing token
+TBD: @aosmond, @ferjm
+
+
 ## Setting up the Devices
-TBD: Julienw
+### Motion Sensor or Window Opened Detector
+TBD: @julienw
+
+### IP Camera
+TBD: @dhylands, @jlorenzo
 
 ## Setting up the Front-end
 TBD: @aosmond, @ferjm
 
 ## Pushing the Recipe (skip this step if the Front-end can handle Recipes)
-TBD: @Yoric
+TBD: @yoric
 
 # Demo 2
 
@@ -22,10 +31,10 @@ TBD: @Yoric
 TBD: @aosmond, @ferjm
 
 ## Setting up the Devices
-TBD: Julienw
+TBD: @julienw
 
 ## Setting up the Front-end
 TBD: @aosmond, @ferjm
 
 ## Pushing the Recipe (skip this step if the Front-end can handle Recipes)
-TBD: @Yoric
+TBD: @yoric
