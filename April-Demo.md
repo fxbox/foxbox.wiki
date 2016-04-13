@@ -196,7 +196,7 @@ the model number in the search at the top.
 * Click on the Maintenance tab (across the top) and then click on "Firmware Upgrade"
 * Follow the directions.
 
-#### Change the password (if desired)
+#### Change the password (if desired - not required if you disable authentication in the next step).
 
 * Browse to the camera
 * Click on the Maintenance Tab
@@ -206,6 +206,16 @@ the model number in the search at the top.
 The current camera adapter has getters/setters so that you can tell the camera
 adapter what the username and password is, but I don't think that there is any
 UI for this.
+
+You can query what foxbox thinks the camera passwords are using:
+```
+./svc.py --get getter:password
+```
+and you can set the password for a specific camera using:
+```
+./svc.py --set setter:password.ae67e622-7a66-465e-bab0-b0c55421db02@link.mozilla.org=PASSWORD
+```
+replace setter:password.ae67e622-7a66-465e-bab0-b0c55421db02@link.mozilla.org with the setter for your camera (each camera will have a unique setter), and replace PASSWORD with the password you want to use.
 
 #### Change the permissions for screen shots
 
