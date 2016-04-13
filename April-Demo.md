@@ -149,6 +149,8 @@ To test the setup, you can temporarily run the Foxbox daemon **without TLS suppo
 
 #### Getting help
 
+If things go wrong, contact Christiane Ruetten **cr** on the **#foxlink** IRC channel. Her mobile number is in the Mozilla phonebook.
+ 
 **TBD** Who is present in the office that day and can help with setting up Hue bridges?
 
 
