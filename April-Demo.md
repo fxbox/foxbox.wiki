@@ -60,7 +60,7 @@ This cleans the profile folder (containing the users, config and recipes databas
 * Go to https://fxbox.github.io/app
 * You should see [this screen](http://i.imgur.com/Q13OzZm.png).
 * Click on the 'Log in' button. This will redirect you to the box.
-* If you have not previously created an admin account, [you will be asked](http://i.imgur.com/AdCuLKy.png) to enter a password twice.
+* If you have not previously created an admin account, [you will be asked](http://i.imgur.com/AdCuLKy.png) to enter a password twice. **Note:** account creation only works when you run the app inside the same network the box is running.
 * If you already have setup the box's admin account, [you will be asked](http://i.imgur.com/cy8ekVl.png) to enter the admin password.
 * After entering the password(s) you should see [this screen](http://i.imgur.com/xiqDFx2.png).
 * The app stores the session and you shouldn't worry about manually authenticating any request. All happens under the hood.
@@ -80,6 +80,7 @@ To obtain a signed JWT you need to make use of the users [REST API](https://gith
 ```
 
 * If you do not have an admin user registered in the box, you'll need to create one. To do that you need to send a POST request to the `/users/setup` endpoint with a body including the user name, user email and user password.
+**Note:** account creation only works when you run the app inside the same network the box is running.
 ```ssh
    POST /users/setup HTTP/1.1
    Content-Type: application/json
