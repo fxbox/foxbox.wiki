@@ -232,12 +232,6 @@ replace setter:password.ae67e622-7a66-465e-bab0-b0c55421db02@link.mozilla.org wi
 
 Ask dhylands on #foxlink IRC channel
 
-typically show up 
-- TBD: How do I pair the device?
-- TBD: How do I check that it has been detected?
-- TBD: How long does it take?
-- TBD: Who can help me if it doesn't work?
-
 ## Setting up the Front-end
 
 - TBD: How do I check that everything is setup correctly?
