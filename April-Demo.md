@@ -289,6 +289,9 @@ FIXME(@gmarty, @francisco)
 - If you are using a motion sensor, take it of the box, move your hand in front of it.
 - If you are using a window open/window closed sensor, open the window.
 
+#### Witnessing that the recipe has worked.
+
+FIXME(@gmarty, @francisco)
 
 ### Demo 2
 
