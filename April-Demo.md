@@ -2,34 +2,45 @@ This is a script detailing step-by-step how to run and prepare the G1 demos.
 
 As for all demos, assume that the person who was supposed to run the demo is stuck in the airplane and someone else has to do it instead, someone who has never used Foxbox and who is operating with 12 hours of jetlag, stress and an unreliable network. Oh, and it's raining, too.
 
-# Initial setup
+# 1. Initial setup
 
-## Setting up the Foxbox
+## 1.1 Setting up the Foxbox
 
-### Cloning the code.
-At the point this guide was written the HEAD revision was /*(ferjm)TODO: get latest rev with webpush mac support*/
+- Clone the code
 
-### Building
+```ssh
+git clone git@github.com:fxbox/foxbox.git
+cd foxbox
+```
 
-Install these [dependencies](https://github.com/fxbox/foxbox#build-requirements) and run
+FIXME(@Yoric): We'll branch out sooner or later, so this instruction will be updated.
+
+
+- Install the [dependencies](https://github.com/fxbox/foxbox#build-requirements).
+- Cleanup
+
+```sh
+# From the foxbox/ directory
+$ rm ~/.local/share/foxbox/
+$ \rm -Rf certs/
+```
+
+- Build
 
 ```ssh
 cargo build
 ```
 
-### Running the box
-Simply running
-
+- Run
 ```ssh
 cargo run
 ```
 
-should make the work.
-
 This now defaults to use our dev server at `knilxof.org` and runs with TLS support.
 
-#### Variant: Running the box without TLS and WebPush
-If you don't need to test WebPush (unlikely for the demo, but you may want to for other tests) you can try running the box without TLS support like this:
+### Variant: Running the box without TLS and WebPush
+
+Until TLS works/if you don't need to test WebPush (unlikely for the demo, but you may want to for other tests) you can try running the box without TLS support like this:
 
 ```ssh
 cargo run --disable-tls
@@ -38,8 +49,7 @@ cargo run --disable-tls
 ### Known issues running the box
 
 * You will find issues running the box if you have not clean your `certs` folder after LetsEncrypt support [landed](https://github.com/fxbox/foxbox/pull/281).
-* TLS is currently not supported on Linux. Check this [issue](https://github.com/fxbox/foxbox/issues/358) to follow its progress.
-
+* TLS is currently broken. Check this [issue](https://github.com/fxbox/foxbox/issues/358) to follow its progress.
 * Try removing the `certs` folder and running `cargo run` again if you see this panic on Mac:
 
 ```ssh
@@ -58,7 +68,7 @@ This cleans the profile folder (containing the users, config and recipes databas
 ### Getting help
 @ferjm, @sgiles, @michielbdejong on #foxlink IRC channel
 
-## Authentication
+## 1.2 Setting up authentication
 
 ### With the demo app
 * Go to https://fxbox.github.io/app
@@ -125,7 +135,7 @@ If you find issues creating the admin user or login in the box, you can try star
 ### Getting help
 @ferjm on #foxlink IRC channel
 
-# Demo 1
+# 2. Setting up for Demo 1
 
 > When John is away from home, Foxbox alerts him of an intruder barging in through the patio door (Notification says: “Your bedroom patio door has just been opened. Here is a photo of what I see".)
 
@@ -266,7 +276,7 @@ TBD: @aosmond, @ferjm Add the token.
 - `curl: (52) Empty reply from server` You have a network problem. Do you have a public IP?
 - Syntax Error: Contact @Yoric
 
-# Demo 2
+# 3. Setting up for Demo 2
 
 > When Alex leaves home in a hurry, Foxbox takes care of locking front door and turning off kitchen lights and notifies Alex of the same. Notification says: "Hello Alex, I've turned your kitchen lights off & locked the door for you. Have a wonderful day"!
 
