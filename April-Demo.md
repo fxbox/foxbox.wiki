@@ -142,6 +142,8 @@ Note: the Fibaro Motion Sensor does not need to be paired in secure mode but the
 
 No specific pairing is required.
 
+Fabrice's camera (the one used during the workweek) already has the security disabled for snapshots.
+
 ### How do I check that the camera has been detected?
 You should see an INFO line in the foxbox console output which looks something like this:
 ```
