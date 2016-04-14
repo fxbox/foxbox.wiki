@@ -72,7 +72,7 @@ This cleans the profile folder (containing the users, config and recipes databas
 
 ## 1.2 Obtaining the box's URLs
 
-If you are going to test everything from the demo app, you don't need to worry about this, so you can safely skip this section.
+**If you are going to test everything from the demo app, you don't need to worry about this cause the app handles all of this under the hood, so you can safely skip this section.**
 
 To obtain the URLs that you can use to access your box through the [current REST API](https://wiki.mozilla.org/Connected_Devices/Projects/Project_Link/Taxonomy#Current_REST_API), you'll need to browse to `https://knilxof.org:4443/ping`. There you should find a JSON object like:
 
@@ -160,6 +160,95 @@ If you find issues creating the admin user or login in the box, you can try star
 
 ### Getting help
 @ferjm on #foxlink IRC channel
+
+## 1.4 Preparing to receive WebPush notifications
+
+**If you are going to test everything from the demo app, you don't need to worry about this cause the app handles all of this under the hood, so you can safely skip this section.**
+
+### Get a push subscription
+
+* Browse to https://mozilla-services.github.io/WebPushDataTestPage/ from Firefox.
+* Click on `Register the Service Worker...`
+* Allow the permission to receive notifications from this page.
+* Click on `Get subscription info`
+* Copy the `endpoint` and `p256dh Key` values.
+* You can close the test page if you want, but do not close the browser. Otherwise, you won't get any notification (at least not on Firefox).
+
+### Register a push subscription into your box
+
+```ssh
+PUT /api/v1/channels/set HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJraWQiOm51bGwsImFsZyI6IkhTMjU2In0.eyJpZCI6MSwibmFtZSI6ImFkbWluIn0.+WzWSLWlP/oPoIMdcRtjNpESh2jk1oQIuaBSG8mxmWs
+
+{"select": {"id": "setter:subscribe.webpush@link.mozilla.org"}, "value": {"Json": {"subscriptions":[{"push_uri":"https://updates.push.services.mozilla.com/push/v1/gAAAAABXDpIsS-SyN3cuMTcGjUnizYkahEmsHvEWYlfFFEuSoHQWEYEvgTSyXf7jguYpvEZiclBK4CzgUv9CPbZoIJ8O4dVXnP1jFQC0Y7UoMqaT0Aut68nLbTI2w09kYsgiabe3qQIL","public_key":"BFzTzpsvbLyHmUdqSKV7NDJlsOaE8L9R7eTBf9f43XN4-EcP5BTL0SBYsHC3hsA9XarWgYP46TpLcACht-uz778"}]}}}
+```
+
+where `push_uri` is the value of `endpoint` and `public_key` is the value of `p256dh Key`, both copied in the previous step.
+
+You should get a response like
+
+```ssh
+HTTP/1.1 200 OK
+Date: Thu, 14 Apr 2016 11:32:47 GMT
+Access-Control-Allow-Headers: accept, authorization, content-type
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Methods: GET, POST, PUT
+Content-Length: 50
+Access-Control-Allow-Origin: *
+
+{"setter:subscribe.webpush@link.mozilla.org":null}
+```
+
+### Set a resource to receive push notifications on
+
+```ssh
+PUT /api/v1/channels/set HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJraWQiOm51bGwsImFsZyI6IkhTMjU2In0.eyJpZCI6MSwibmFtZSI6ImFkbWluIn0.+WzWSLWlP/oPoIMdcRtjNpESh2jk1oQIuaBSG8mxmWs
+
+{"select": {"id": "setter:resource.webpush@link.mozilla.org"}, "value": {"Json": {"resources":["res1"]}}}
+```
+
+You should get a response like
+
+```ssh
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Headers: accept, authorization, content-type
+Content-Type: application/json; charset=utf-8
+Content-Length: 49
+Access-Control-Allow-Methods: GET, POST, PUT
+Date: Thu, 14 Apr 2016 11:37:25 GMT
+
+{"setter:resource.webpush@link.mozilla.org":null}
+```
+
+### Send a push notification to that resource
+
+```ssh
+PUT /api/v1/channels/set HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJraWQiOm51bGwsImFsZyI6IkhTMjU2In0.eyJpZCI6MSwibmFtZSI6ImFkbWluIn0.+WzWSLWlP/oPoIMdcRtjNpESh2jk1oQIuaBSG8mxmWs
+
+{"select": {"id": "setter:notify.webpush@link.mozilla.org"}, "value": {"Json": {"resource":"res1","message":"push_message_data"}}}
+```
+
+You should get a response like
+
+```ssh
+HTTP/1.1 200 OK
+Date: Thu, 14 Apr 2016 11:42:14 GMT
+Access-Control-Allow-Headers: accept, authorization, content-type
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Methods: GET, POST, PUT
+Content-Length: 47
+Access-Control-Allow-Origin: *
+
+{"setter:notify.webpush@link.mozilla.org":null}
+```
+
+And if everything works fine, you should receive a notification in your browser.
 
 # 2. Setting up for Demo 1
 
