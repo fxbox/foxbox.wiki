@@ -188,7 +188,7 @@ If things go wrong, contact Christiane Ruetten, **cr** on the **#foxlink** IRC c
 
 # 2. Ideal case: Setting up the Foxbox for a full demo
 
-** If the front-end team has not had time to provide everything needed for the demos, skip to the next section for a reduced demo. **
+**If the front-end team has not had time to provide everything needed for the demos, skip to the next section for a reduced demo.**
 
 ## 2.1 Setting up the Foxbox
 
@@ -321,7 +321,7 @@ FIXME(@gmarty, @francisco)
 
 # 3 Backup scenario: reduced demo
 
-If the front-end team hasn't had sufficient time to finish
+If the front-end team hasn't had sufficient time to finish, this demo goes through the command-line.
 
 ## 3.1 Setting up the Foxbox
 
