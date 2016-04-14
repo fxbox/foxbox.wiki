@@ -26,7 +26,10 @@ cargo run
 
 should make the work.
 
-This now defaults to use our dev server at `knilxof.org` and runs with TLS support. If you don't need to test WebPush (unlikely for the demo, but you may want to for other tests) you can try running the box without TLS support like this:
+This now defaults to use our dev server at `knilxof.org` and runs with TLS support.
+
+#### Variant: Running the box without TLS and WebPush
+If you don't need to test WebPush (unlikely for the demo, but you may want to for other tests) you can try running the box without TLS support like this:
 
 ```ssh
 cargo run --disable-tls
