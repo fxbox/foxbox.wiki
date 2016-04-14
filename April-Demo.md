@@ -93,6 +93,8 @@ To obtain a signed JWT you need to make use of the users [REST API](https://gith
    Authorization: Basic QWxhZGRpbjpPcGVuU2VzYW1l
 ```
 
+**Note** Not all tools implement the same version of Base64. In case of doubt, use https://www.base64encode.org/.
+
 - FIXME(@ferjm) What's the server name?
 - FIXME(@ferjm) What's the username? The app never prompts for a username.
 
