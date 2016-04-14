@@ -93,6 +93,10 @@ To obtain a signed JWT you need to make use of the users [REST API](https://gith
    Authorization: Basic QWxhZGRpbjpPcGVuU2VzYW1l
 ```
 
+- FIXME(@ferjm) What's the server name?
+- FIXME(@ferjm) What's the username? The app never prompts for a username.
+
+
 * If you do not have an admin user registered in the box, you'll need to create one. To do that you need to send a POST request to the `/users/setup` endpoint with a body including the user name, user email and user password.
 **Note:** account creation only works when you run the app inside the same network the box is running.
 ```ssh
