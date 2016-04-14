@@ -163,7 +163,7 @@ If you find issues creating the admin user or login in the box, you can try star
 
 ## 1.4 Preparing to receive WebPush notifications
 
-**If you are going to test everything from the demo app, you don't need to worry about this cause the app handles all of this under the hood, so you can safely skip this section.**
+**The demo app is not ready yet to subscribe to push notifications so you'll need to use the current REST API. Check https://github.com/fxbox/app/pull/25 to follow the progress on the demo app support**
 
 ### Get a push subscription
 
