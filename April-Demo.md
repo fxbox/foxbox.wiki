@@ -250,6 +250,9 @@ Access-Control-Allow-Origin: *
 
 And if everything works fine, you should receive a notification in your browser.
 
+### Getting help
+@aosmond, @francisco, @ferjm on #foxlink IRC channel
+
 # 2. Setting up for Demo 1
 
 > When John is away from home, Foxbox alerts him of an intruder barging in through the patio door (Notification says: “Your bedroom patio door has just been opened. Here is a photo of what I see".)
