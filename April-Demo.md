@@ -38,6 +38,8 @@ cargo run
 
 This now defaults to use our dev server at `knilxof.org` and runs with TLS support.
 
+FIXME(@ferjm): Add tunneling options
+
 ### Variant: Running the box without TLS and WebPush
 
 Until TLS works/if you don't need to test WebPush (unlikely for the demo, but you may want to for other tests) you can try running the box without TLS support like this:
@@ -68,7 +70,30 @@ This cleans the profile folder (containing the users, config and recipes databas
 ### Getting help
 @ferjm, @sgiles, @michielbdejong on #foxlink IRC channel
 
-## 1.2 Setting up authentication
+## 1.2 Obtaining the box's URLs
+
+If you are going to test everything from the demo app, you don't need to worry about this, so you can safely skip this section.
+
+To obtain the URLs that you can use to access your box through the [current REST API](https://wiki.mozilla.org/Connected_Devices/Projects/Project_Link/Taxonomy#Current_REST_API), you'll need to browse to `https://knilxof.org:4443/ping`. There you should find a JSON object like:
+
+```json
+[
+  {
+    "public_ip": "88.1.xxx.xxx",
+    "client": "87dc95606d7fd1186bbee2523fxxx",
+    "message": "{\"local_origin\":\"https:\/\/local.87dc95606d7fd1186bbee2523fxxx.box.knilxof.org:3000\",\"tunnel_origin\":\"https:\/\/remote.87dc95606d7fd1186bbee2523fxxx.box.knilxof.org\"}",
+    "timestamp": 1460623189
+  }
+]
+```
+
+* `local_origin` is the URL that you should use to access your box from the same network your box is running. **Note**: if you disabled TLS support, you might also be able to access it through `localhost:3000`.
+* `tunnel_origin` is the URL that you should use to access your box from outside of the network where your box is running. **Note**: you won't see this URL if you didn't enabled tunneling support (`-t` and `-s` options). 
+
+### Getting help
+@ferjm, @sgiles, @michielbdejong on #foxlink IRC channel
+
+## 1.3 Setting up authentication
 
 ### With the demo app
 * Go to https://fxbox.github.io/app
