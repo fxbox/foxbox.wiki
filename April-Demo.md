@@ -86,19 +86,6 @@ Requests to endpoints that require user authentication (basically all except `/u
 
 To obtain a signed JWT you need to make use of the users [REST API](https://github.com/fxbox/users/blob/master/doc/API.md REST API):
 
-* If you already have a user, you can request a new session token sending a POST request to the `/users/login` endpoint including a basic authorization header with username:password encoded in Base64 according to [RFC2617](http://www.ietf.org/rfc/rfc2617.txt).
-```ssh
-   POST /users/login HTTP/1.1
-   Content-Type: application/json
-   Authorization: Basic QWxhZGRpbjpPcGVuU2VzYW1l
-```
-
-**Note** Not all tools implement the same version of Base64. In case of doubt, use https://www.base64encode.org/.
-
-- FIXME(@ferjm) What's the server name?
-- FIXME(@ferjm) What's the username? The app never prompts for a username.
-
-
 * If you do not have an admin user registered in the box, you'll need to create one. To do that you need to send a POST request to the `/users/setup` endpoint with a body including the user name, user email and user password.
 **Note:** account creation only works when you run the app inside the same network the box is running.
 ```ssh
@@ -111,6 +98,15 @@ To obtain a signed JWT you need to make use of the users [REST API](https://gith
    }
 ```
 
+* If you already have a user, you can request a new session token sending a POST request to the `/users/login` endpoint including a basic authorization header with *username:password* encoded in Base64. You can use this [online tool](https://www.base64encode.org/) to get the encoded *username:password* value.
+**Note**: If you setup the box from the app you'll need to use the user name *admin*
+
+```ssh
+   POST /users/login HTTP/1.1
+   Content-Type: application/json
+   Authorization: Basic QWxhZGRpbjpPcGVuU2VzYW1l
+```
+
 In both cases successful responses will contain the session token.
 ```ssh
    HTTP/1.1 201 OK
@@ -119,7 +115,6 @@ In both cases successful responses will contain the session token.
      "session_token":  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjEiLCJuYW1lIjoidXNlcm5hbWUifQ.IEMuCIdMp53kiUUoBhrxv1GAPQn2L5cqhxNmCc9f_gc"
    }
 ```
-
 This token is the one that you need to use to make requests to the boxes' endpoints that requires authentication. Use the JWT with this header:
 ```json
    {
