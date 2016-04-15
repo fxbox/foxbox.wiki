@@ -427,7 +427,14 @@ Rules are persisted across restarts. If this works once, this should continue wo
 
 #### Confirm that it works
 
-FIXME(@Yoric) Find a way to demonstrate that the picture has been taken.
+- The Foxbox logs will display `[console@link.mozilla.org] Your bedroom patio door has just been opened. Here is a photo of what I see. (user None)`
+- Download the image
+
+```ssh
+$ curl -X PUT http://localhost:3000/api/v1/channels/get -d  '{"kind":{"adapter":"IPCam Adapter","kind":"latest image","type":"Binary","vendor":"foxlink@mozilla.com"}}' > /tmp/intruder.jpg
+``` 
+- Open the image `/tmp/intruder.jpg` with your favorite viewer.
+
 
 ### 3.3 Demo 2
 
