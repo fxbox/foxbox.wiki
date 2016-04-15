@@ -356,7 +356,7 @@ cargo build
 - Run without TLS and WebPush
 
 ```ssh
-cargo run --disable-tls
+cargo run -- --disable-tls
 ```
 
 
