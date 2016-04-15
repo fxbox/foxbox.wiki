@@ -225,7 +225,11 @@ cargo run
 
 This now defaults to use our dev server at `knilxof.org` and runs with TLS support.
 
-FIXME(@ferjm): Add tunneling options
+- Run with tunneling support (needed for the demo)
+
+```ssh
+cargo run -- -t knilxof.org:443 -s foxbox
+```
 
 ### Issues
 
