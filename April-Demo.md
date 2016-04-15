@@ -347,6 +347,13 @@ $ rm ~/.local/share/foxbox/
 $ \rm -Rf certs/
 ```
 
+- Deactivate authentication:
+
+   in `Cargo.toml`, replace line
+   ```default = ["authentication"]```
+   with
+   ```default = []```
+
 - Build
 
 ```ssh
