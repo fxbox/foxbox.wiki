@@ -405,7 +405,7 @@ update its state.
 #### Load the recipe through the REST API
 
 ```ssh
-$ curl -X PUT http://localhost:3000/api/v1/channels/set -d  '{"select":{"kind":"AddThinkerbellRule"},"value":{"ThinkerbellRule":{"name":"When there is movement in my bedroom, inform the user.0.11217166027746195","source":"{\"name\":\"When there is movement in my bedroom, inform the user.0.11217166027746195\",\"rules\":[{\"conditions\":[{\"source\":[{\"kind\":\"OpenClosed\",\"tags\":[]}],\"kind\":\"OpenClosed\",\"range\":{\"Eq\":{\"OpenClosed\":\"Open\"}}}],\"execute\":[{\"destination\":[{\"tags\":[]}],\"kind\":\"TakeSnapshot\",\"value\":{\"Unit\":null}}]}]}"}}}'
+$ curl -X PUT http://localhost:3000/api/v1/channels/set -d  '{"select":{"kind":"AddThinkerbellRule"},"value":{"ThinkerbellRule":{"name":"When there is movement in my bedroom, inform the user.","source":"{\"name\":\"When there is movement in my bedroom, inform the user.\",\"rules\":[{\"conditions\":[{\"source\":[{\"kind\":\"OpenClosed\",\"tags\":[]}],\"kind\":\"OpenClosed\",\"range\":{\"Eq\":{\"OpenClosed\":\"Open\"}}}],\"execute\":[{\"destination\":[{\"tags\":[]}],\"kind\":\"TakeSnapshot\",\"value\":{\"Unit\":null}},{\"destination\":[{\"kind\":\"Log\"}],\"kind\":\"Log\",\"value\":{\"String\":\"Your bedroom patio door has just been opened. Here is a photo of what I see.\"}}]}]}"}}}'
 ```
 
 In case of success, this should display something along the lines of
