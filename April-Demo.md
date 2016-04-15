@@ -186,7 +186,7 @@ If things go wrong, contact Christiane Ruetten, **cr** on the **#foxlink** IRC c
 **TBD** Who is present in the office that day and can help with setting up Hue bridges?
 
 
-# 2. Ideal case: Setting up the Foxbox for a full demo
+# 2. Plan A: Full demo
 
 **If the front-end team has not had time to provide everything needed for the demos, skip to the next section for a reduced demo.**
 
@@ -322,7 +322,7 @@ FIXME(@gmarty, @francisco)
 - The door locks.
 - The app receives a notification FIXME(@gmarty, @francisco).
 
-# 3 Backup scenario: reduced demo
+# 3. Plan B: reduced demo
 
 If the front-end team hasn't had sufficient time to finish, this demo goes through the command-line.
 
