@@ -313,7 +313,11 @@ FIXME(@gmarty, @francisco)
 
 #### Create the recipe with the app.
 
-FIXME(@gmarty, @francisco)
+These recipes can't be created in the app at this point.
+Open the console of the dev tools and type:
+```js
+foxbox.recipes.createDemoRecipes();
+```
 
 #### Leave the house
 
